@@ -73,11 +73,15 @@ export default function App() {
     auditPdfs: true,
   });
 
-  // Fetch runs & status safely
+  // Fetch runs & status safely (falls back to static GitHub Pages snapshot JSON)
   const fetchRuns = async () => {
     try {
-      const res = await fetch('/api/runs');
-      const contentType = res.headers.get('content-type') || '';
+      let res = await fetch('/api/runs');
+      let contentType = res.headers.get('content-type') || '';
+      if (!res.ok || !contentType.includes('application/json')) {
+        res = await fetch('./runs.json');
+        contentType = res.headers.get('content-type') || '';
+      }
       if (res.ok && contentType.includes('application/json')) {
         const data: JourneyRunRecord[] = await res.json();
         setRuns(data);
@@ -95,8 +99,12 @@ export default function App() {
 
   const fetchStatus = async () => {
     try {
-      const res = await fetch('/api/status');
-      const contentType = res.headers.get('content-type') || '';
+      let res = await fetch('/api/status');
+      let contentType = res.headers.get('content-type') || '';
+      if (!res.ok || !contentType.includes('application/json')) {
+        res = await fetch('./status.json');
+        contentType = res.headers.get('content-type') || '';
+      }
       if (res.ok && contentType.includes('application/json')) {
         const data = await res.json();
         setSystemStatus(data);
