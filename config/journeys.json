@@ -1,0 +1,634 @@
+{
+  "site_base_url": "https://www.hull.ac.uk",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "journeys": [
+    {
+      "id": "ug_open_day",
+      "number": 1,
+      "cohort": "undergraduate_home",
+      "category": "Recruitment & Events",
+      "title": "Book an Open Day",
+      "persona": "Undergraduate Home student visiting hull.ac.uk for the first time",
+      "goal": "Navigate from the homepage to find and book an Undergraduate Open Day using visible links.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 2,
+      "max_clicks": 5,
+      "happy_path": [
+        {
+          "label": "Open Day / Visit Us link from homepage",
+          "text_any": ["book an open day", "open days", "open day", "book your place", "visit us", "meet us"],
+          "href_any": ["open-day", "open-days", "meet-us", "campus-visits", "visit-us"]
+        },
+        {
+          "label": "Open Days booking page",
+          "text_any": ["open days", "book an open day", "undergraduate open days"],
+          "href_any": ["open-days", "open-day"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["open-day", "visit-us/open-days"],
+        "url_none": ["postgraduate"],
+        "text_any": ["book", "open day", "undergraduate", "register", "dates"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["/postgraduate/", "/international/"],
+        "forbidden_title_any": ["postgraduate open day"],
+        "reason": "Undergraduate Home student diverted to Postgraduate or International section."
+      }
+    },
+    {
+      "id": "ug_learn_course",
+      "number": 2,
+      "cohort": "undergraduate_home",
+      "category": "Academics & Study",
+      "title": "Learn About a Course",
+      "persona": "Undergraduate Home student exploring degree options",
+      "goal": "Navigate from the homepage to an undergraduate course page showing course overview and modules.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 3,
+      "max_clicks": 5,
+      "happy_path": [
+        {
+          "label": "Study / Undergraduate navigation",
+          "text_any": ["undergraduate", "study", "courses"],
+          "href_any": ["/study/undergraduate", "/study"]
+        },
+        {
+          "label": "Select an undergraduate course",
+          "text_any": ["bsc", "ba", "beng", "llb", "computer science", "business", "psychology", "law"],
+          "href_any": ["/study/undergraduate/"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["/study/undergraduate/"],
+        "url_none": ["/study/undergraduate/index", "/postgraduate/"],
+        "text_any": ["modules", "course overview", "what you'll study", "entry requirements", "ucas"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["/postgraduate/"],
+        "forbidden_title_any": ["postgraduate taught", "masters"],
+        "reason": "Undergraduate Home student diverted to Postgraduate course content."
+      }
+    },
+    {
+      "id": "ug_entry_requirements",
+      "number": 3,
+      "cohort": "undergraduate_home",
+      "category": "Admissions & Criteria",
+      "title": "Find a Course & Review Entry Requirements",
+      "persona": "Undergraduate Home student checking UCAS tariff and A-Level grades",
+      "goal": "Navigate to an undergraduate course page and verify entry requirements (UCAS points, A-Level/BTEC grades).",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 3,
+      "max_clicks": 5,
+      "happy_path": [
+        {
+          "label": "Undergraduate study section",
+          "text_any": ["undergraduate", "study", "courses"],
+          "href_any": ["/study/undergraduate", "/study"]
+        },
+        {
+          "label": "Select an undergraduate course",
+          "text_any": ["computer science", "psychology", "law", "business", "bsc", "ba"],
+          "href_any": ["/study/undergraduate/"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["/study/undergraduate/", "entry-requirements"],
+        "url_none": ["/postgraduate/"],
+        "text_any": ["entry requirements", "ucas", "tariff", "a level", "btec", "points"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["/postgraduate/"],
+        "forbidden_title_any": ["postgraduate"],
+        "reason": "Undergraduate Home student diverted to Postgraduate entry criteria."
+      }
+    },
+    {
+      "id": "ug_city_area",
+      "number": 4,
+      "cohort": "undergraduate_home",
+      "category": "Campus Life & City",
+      "title": "Learn About the City & Local Area",
+      "persona": "Undergraduate Home student evaluating Hull as a place to live",
+      "goal": "Navigate from the homepage to a page explaining Hull as a city to live and study in.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 2,
+      "max_clicks": 5,
+      "happy_path": [
+        {
+          "label": "Choose Hull / Student Life / Our City",
+          "text_any": ["choose hull", "our city", "living in hull", "student life", "city"],
+          "href_any": ["choose-hull", "city", "student-life", "hull"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["city", "hull", "choose-hull/study-at-hull/our-city", "living-in-hull"],
+        "url_none": ["/postgraduate/"],
+        "text_any": ["city", "hull", "culture", "affordable", "live", "nightlife", "yorkshire"],
+        "min_text_matches": 3
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["/postgraduate/"],
+        "forbidden_title_any": ["postgraduate"],
+        "reason": "Diverted to Postgraduate-specific content instead of general/UG city guide."
+      }
+    },
+    {
+      "id": "ug_global_opportunities",
+      "number": 5,
+      "cohort": "undergraduate_home",
+      "category": "Global & Exchange",
+      "title": "Learn About Global Opportunities",
+      "persona": "Undergraduate Home student interested in study abroad or exchanges",
+      "goal": "Find information about outbound study abroad, year abroad, exchanges, or summer travel opportunities for Hull students.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 3,
+      "max_clicks": 6,
+      "happy_path": [
+        {
+          "label": "Study / Undergraduate / Choose Hull",
+          "text_any": ["study abroad", "global opportunities", "undergraduate", "study", "choose hull", "student life"],
+          "href_any": ["study-abroad", "global-opportunities", "/study/undergraduate", "/study", "choose-hull"]
+        },
+        {
+          "label": "Study abroad / Global opportunities page",
+          "text_any": ["study abroad", "global opportunities", "year abroad", "exchange", "turing"],
+          "href_any": ["study-abroad", "global-opportunities", "abroad"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["study-abroad", "global-opportunities", "abroad", "exchange"],
+        "url_none": ["international-students", "/visas", "english-language", "/postgraduate/"],
+        "text_any": ["study abroad", "year abroad", "exchange", "turing", "partner universit", "overseas"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["international-students", "/visas", "immigration", "english-language", "/postgraduate/"],
+        "forbidden_title_any": ["international students", "visas and immigration", "postgraduate"],
+        "reason": "Misclassified outbound Study Abroad as inbound International Student recruitment or Postgraduate content."
+      }
+    },
+    {
+      "id": "ug_career_outcomes",
+      "number": 6,
+      "cohort": "undergraduate_home",
+      "category": "Employability & Future",
+      "title": "Understand Career Outcomes",
+      "persona": "Undergraduate Home student focused on graduate employability",
+      "goal": "Navigate to careers support, placement years, and graduate employability outcomes.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 2,
+      "max_clicks": 5,
+      "happy_path": [
+        {
+          "label": "Careers / Employability section",
+          "text_any": ["careers", "employability", "choose hull", "student life"],
+          "href_any": ["careers", "employability", "choose-hull"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["careers", "employability", "placements"],
+        "url_none": ["jobs-at-hull", "vacancies"],
+        "text_any": ["career", "employability", "graduate", "placement", "employer"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["jobs.hull.ac.uk", "/work-with-us/jobs", "/postgraduate/"],
+        "forbidden_title_any": ["staff vacancies", "work for us"],
+        "reason": "Diverted to University staff recruitment instead of student career outcomes."
+      }
+    },
+    {
+      "id": "ug_scholarships",
+      "number": 7,
+      "cohort": "undergraduate_home",
+      "category": "Fees & Funding",
+      "title": "Explore Scholarships",
+      "persona": "Undergraduate Home student seeking scholarships and bursaries",
+      "goal": "Navigate to undergraduate scholarships, bursaries, and financial support information.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 3,
+      "max_clicks": 5,
+      "happy_path": [
+        {
+          "label": "Fees and funding / Scholarships",
+          "text_any": ["fees and funding", "scholarships", "bursaries", "funding", "study"],
+          "href_any": ["fees-and-funding", "scholarships", "funding", "money"]
+        },
+        {
+          "label": "Undergraduate scholarships & bursaries",
+          "text_any": ["scholarships", "bursaries", "undergraduate funding"],
+          "href_any": ["scholarships", "bursaries", "funding"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["scholarship", "bursar", "funding", "fees-and-funding"],
+        "url_none": ["/postgraduate/", "/international/"],
+        "text_any": ["scholarship", "bursary", "funding", "financial support", "undergraduate"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["/postgraduate/", "international-scholarships"],
+        "forbidden_title_any": ["postgraduate scholarships", "international scholarships"],
+        "reason": "Undergraduate Home student diverted to Postgraduate or International scholarships."
+      }
+    },
+    {
+      "id": "ug_accommodation",
+      "number": 8,
+      "cohort": "undergraduate_home",
+      "category": "Campus Living",
+      "title": "View Accommodation Options",
+      "persona": "Undergraduate Home student looking for campus halls",
+      "goal": "Navigate from homepage to halls of residence options, room types, and pricing.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 2,
+      "max_clicks": 5,
+      "happy_path": [
+        {
+          "label": "Accommodation link",
+          "text_any": ["accommodation", "halls", "living on campus", "choose hull"],
+          "href_any": ["accommodation"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["accommodation"],
+        "url_none": ["/postgraduate/"],
+        "text_any": ["accommodation", "room", "halls", "rent", "campus", "guarantee"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["/postgraduate/"],
+        "forbidden_title_any": ["postgraduate accommodation"],
+        "reason": "Diverted to Postgraduate-only accommodation page."
+      }
+    },
+    {
+      "id": "ug_facilities",
+      "number": 9,
+      "cohort": "undergraduate_home",
+      "category": "Campus & Facilities",
+      "title": "Check Course Facilities",
+      "persona": "Undergraduate Home student reviewing campus labs and studios",
+      "goal": "Navigate to campus or course facilities (labs, studios, library, sports facilities).",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 2,
+      "max_clicks": 5,
+      "happy_path": [
+        {
+          "label": "Campus / Facilities section",
+          "text_any": ["facilities", "our campus", "campus", "choose hull"],
+          "href_any": ["facilities", "campus", "choose-hull"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["facilities", "campus", "library", "sport"],
+        "url_none": ["/postgraduate/"],
+        "text_any": ["facilities", "campus", "lab", "studio", "library", "equipment"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["/postgraduate/"],
+        "forbidden_title_any": ["postgraduate"],
+        "reason": "Diverted to Postgraduate content."
+      }
+    },
+    {
+      "id": "ug_compare_courses",
+      "number": 10,
+      "cohort": "undergraduate_home",
+      "category": "Course Comparison",
+      "title": "Compare Courses",
+      "persona": "Undergraduate Home student comparing degree options",
+      "goal": "Navigate to course browsing or subject listings that allow comparing related undergraduate courses.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 2,
+      "max_clicks": 5,
+      "happy_path": [
+        {
+          "label": "Undergraduate courses / Subject areas",
+          "text_any": ["undergraduate", "courses", "subjects", "study"],
+          "href_any": ["/study/undergraduate", "/study/subjects", "/study"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["/study/undergraduate", "/study/subjects", "course-search", "courses"],
+        "url_none": ["/postgraduate/"],
+        "text_any": ["undergraduate", "courses", "subject", "compare", "filter"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["/postgraduate/"],
+        "forbidden_title_any": ["postgraduate"],
+        "reason": "Diverted to Postgraduate course listings."
+      }
+    },
+    {
+      "id": "pg_study_uk",
+      "number": 11,
+      "cohort": "postgraduate_international",
+      "category": "International Overview",
+      "title": "Learn About Studying in the UK",
+      "persona": "Postgraduate International student considering studying in the UK",
+      "goal": "Navigate to international student overview and studying in the UK guidance.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 2,
+      "max_clicks": 5,
+      "happy_path": [
+        {
+          "label": "International students hub",
+          "text_any": ["international", "international students", "study"],
+          "href_any": ["international"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["international"],
+        "url_none": ["study-abroad"],
+        "text_any": ["international", "uk", "student", "country", "support"],
+        "min_text_matches": 3
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["study-abroad", "global-opportunities"],
+        "forbidden_title_any": ["study abroad", "year abroad"],
+        "reason": "Inbound International applicant diverted to outbound Study Abroad page."
+      }
+    },
+    {
+      "id": "pg_find_course",
+      "number": 12,
+      "cohort": "postgraduate_international",
+      "category": "Postgraduate Study",
+      "title": "Find a Postgraduate Course",
+      "persona": "Postgraduate International applicant searching for Masters programmes",
+      "goal": "Navigate to taught postgraduate (MSc/MA) courses relevant to international applicants.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 2,
+      "max_clicks": 5,
+      "happy_path": [
+        {
+          "label": "Postgraduate study section",
+          "text_any": ["postgraduate", "masters", "postgraduate taught", "study"],
+          "href_any": ["postgraduate"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["postgraduate"],
+        "url_none": ["/study/undergraduate/"],
+        "text_any": ["postgraduate", "masters", "msc", "ma", "taught", "courses"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["/study/undergraduate/"],
+        "forbidden_title_any": ["undergraduate courses"],
+        "reason": "Postgraduate applicant diverted to Undergraduate courses."
+      }
+    },
+    {
+      "id": "pg_visa_requirements",
+      "number": 13,
+      "cohort": "postgraduate_international",
+      "category": "Visas & Immigration",
+      "title": "Understand Visa Requirements",
+      "persona": "Postgraduate International applicant checking Student Visa & CAS guidance",
+      "goal": "Find international Student Visa guidance, CAS (Confirmation of Acceptance for Studies), and immigration rules.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 3,
+      "max_clicks": 6,
+      "happy_path": [
+        {
+          "label": "International students hub",
+          "text_any": ["international", "international students"],
+          "href_any": ["international"]
+        },
+        {
+          "label": "Visas and immigration",
+          "text_any": ["visa", "visas and immigration", "immigration", "cas"],
+          "href_any": ["visa", "immigration"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["visa", "immigration"],
+        "url_none": ["study-abroad"],
+        "text_any": ["visa", "cas", "immigration", "ukvi", "student route"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["study-abroad"],
+        "forbidden_title_any": ["study abroad"],
+        "reason": "Diverted to outbound Study Abroad instead of UK Student Visa guidance."
+      }
+    },
+    {
+      "id": "pg_application_process",
+      "number": 14,
+      "cohort": "postgraduate_international",
+      "category": "How to Apply",
+      "title": "Understand Application Process",
+      "persona": "Postgraduate International applicant preparing application documents",
+      "goal": "Navigate to international postgraduate application instructions, required documents, and deadlines.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 3,
+      "max_clicks": 6,
+      "happy_path": [
+        {
+          "label": "International or Postgraduate section",
+          "text_any": ["international", "postgraduate", "how to apply"],
+          "href_any": ["international", "postgraduate", "apply"]
+        },
+        {
+          "label": "How to apply page",
+          "text_any": ["how to apply", "apply", "application"],
+          "href_any": ["how-to-apply", "apply"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["how-to-apply", "apply", "application"],
+        "url_none": ["ucas-only"],
+        "text_any": ["apply", "application", "documents", "transcript", "postgraduate", "international"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["/study/undergraduate/how-to-apply"],
+        "forbidden_title_any": ["undergraduate application"],
+        "reason": "Postgraduate International applicant diverted to Undergraduate UCAS application guide."
+      }
+    },
+    {
+      "id": "pg_tuition_fees",
+      "number": 15,
+      "cohort": "postgraduate_international",
+      "category": "International Fees",
+      "title": "Check Tuition Fees",
+      "persona": "Postgraduate International applicant reviewing international tuition costs",
+      "goal": "Navigate to international postgraduate tuition fees, deposits, and payment guidance.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 3,
+      "max_clicks": 6,
+      "happy_path": [
+        {
+          "label": "International or Postgraduate hub",
+          "text_any": ["international", "postgraduate", "fees and funding"],
+          "href_any": ["international", "postgraduate", "fees"]
+        },
+        {
+          "label": "Fees / Tuition costs",
+          "text_any": ["tuition fees", "fees and funding", "fees", "cost"],
+          "href_any": ["fees", "tuition", "funding"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["fees", "tuition", "funding"],
+        "url_none": [],
+        "text_any": ["international", "tuition", "fee", "deposit", "postgraduate", "£"],
+        "min_text_matches": 3
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["/study/undergraduate/fees", "/fees-and-funding/undergraduate"],
+        "forbidden_title_any": ["undergraduate home fees", "undergraduate fees"],
+        "reason": "Diverted to Undergraduate fees instead of International Postgraduate fees."
+      }
+    },
+    {
+      "id": "pg_accommodation",
+      "number": 16,
+      "cohort": "postgraduate_international",
+      "category": "PG Living & Housing",
+      "title": "Explore Accommodation",
+      "persona": "Postgraduate International applicant arranging housing from abroad",
+      "goal": "Navigate to postgraduate / international accommodation options, studio/ensuite rooms, and guarantees.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 2,
+      "max_clicks": 5,
+      "happy_path": [
+        {
+          "label": "Accommodation hub",
+          "text_any": ["accommodation", "living", "international"],
+          "href_any": ["accommodation", "international"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["accommodation"],
+        "url_none": [],
+        "text_any": ["accommodation", "postgraduate", "international", "halls", "room"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": [],
+        "forbidden_title_any": [],
+        "reason": ""
+      }
+    },
+    {
+      "id": "pg_start_application",
+      "number": 17,
+      "cohort": "postgraduate_international",
+      "category": "Conversion & Apply",
+      "title": "Start Application",
+      "persona": "Postgraduate International applicant ready to apply online",
+      "goal": "Navigate to the direct postgraduate online application portal or Apply Now gateway.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 3,
+      "max_clicks": 6,
+      "happy_path": [
+        {
+          "label": "Postgraduate / International section",
+          "text_any": ["postgraduate", "international", "apply"],
+          "href_any": ["postgraduate", "international", "apply"]
+        },
+        {
+          "label": "Apply now / Start application",
+          "text_any": ["apply now", "how to apply", "start your application", "apply"],
+          "href_any": ["apply", "portal", "admissions"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["apply", "portal", "admissions"],
+        "url_none": ["/study/undergraduate/"],
+        "text_any": ["apply", "application", "postgraduate", "online", "start"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["/study/undergraduate/"],
+        "forbidden_title_any": ["ucas undergraduate"],
+        "reason": "Diverted to Undergraduate UCAS route instead of direct PG application."
+      }
+    },
+    {
+      "id": "pg_english_requirements",
+      "number": 18,
+      "cohort": "postgraduate_international",
+      "category": "Language & IELTS",
+      "title": "Check English Language Requirements",
+      "persona": "Postgraduate International applicant checking IELTS and English criteria",
+      "goal": "Navigate to international English language requirements (IELTS, TOEFL, PTE, pre-sessional English).",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 3,
+      "max_clicks": 6,
+      "happy_path": [
+        {
+          "label": "International students hub",
+          "text_any": ["international", "international students"],
+          "href_any": ["international"]
+        },
+        {
+          "label": "English language requirements",
+          "text_any": ["english language", "ielts", "language requirements", "entry requirements"],
+          "href_any": ["english", "language", "entry-requirements"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["english", "language", "entry-requirements", "international"],
+        "url_none": ["study-abroad"],
+        "text_any": ["ielts", "english language", "toefl", "pre-sessional", "proficiency"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["study-abroad"],
+        "forbidden_title_any": ["study abroad"],
+        "reason": "Diverted to Study Abroad instead of English language requirements."
+      }
+    },
+    {
+      "id": "pg_scholarships",
+      "number": 19,
+      "cohort": "postgraduate_international",
+      "category": "International Scholarships",
+      "title": "Find Scholarships",
+      "persona": "Postgraduate International applicant seeking merit scholarships and discounts",
+      "goal": "Navigate to international postgraduate scholarships, country awards, and eligibility criteria.",
+      "start_url": "https://www.hull.ac.uk",
+      "target_clicks": 3,
+      "max_clicks": 6,
+      "happy_path": [
+        {
+          "label": "International or Postgraduate hub",
+          "text_any": ["international", "postgraduate", "scholarships"],
+          "href_any": ["international", "postgraduate", "scholarships"]
+        },
+        {
+          "label": "International / PG scholarships",
+          "text_any": ["scholarships", "bursaries", "funding", "awards"],
+          "href_any": ["scholarship", "funding", "fees"]
+        }
+      ],
+      "stop_condition": {
+        "url_any": ["scholarship", "funding", "bursar", "awards"],
+        "url_none": ["/study/undergraduate/"],
+        "text_any": ["scholarship", "international", "postgraduate", "award", "discount"],
+        "min_text_matches": 2
+      },
+      "audience_drift": {
+        "forbidden_url_any": ["/study/undergraduate/"],
+        "forbidden_title_any": ["undergraduate scholarships"],
+        "reason": "Diverted to Undergraduate Home scholarships."
+      }
+    }
+  ]
+}

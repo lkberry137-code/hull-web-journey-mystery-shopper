@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --hull-ink-blue: #0E1647;
+    --hull-mid-blue: #1D4CF2;
+    --hull-chartreuse: #D7F777;
+    --hull-light-blue: #82DAF4;
+    --hull-light-aqua: #7AE3CA;
+    --hull-light-purple: #A8A4EE;
+    --hull-light-orange: #FFC77A;
+    --hull-light-pink: #F5B6DC;
+    --hull-gold: #B3A68C;
+  }
+
+  body {
+    background-color: #080C26;
+    color: #F1F1F4;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+}

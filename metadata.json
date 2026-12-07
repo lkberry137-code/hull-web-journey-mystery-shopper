@@ -1,0 +1,6 @@
+{
+  "name": "Hull Web Journey Mystery Shopper",
+  "description": "AI-assisted autonomous student journey testing for hull.ac.uk with real-time navigation, dead-end detection, and PDF link health audits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

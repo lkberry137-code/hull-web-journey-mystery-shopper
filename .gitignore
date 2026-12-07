@@ -1,0 +1,22 @@
+# Secrets & environment
+.env
+.env.local
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+__pycache__/
+*.pyc
+
+# Local SQLite database & transient screenshots
+mystery_shopper.db
+mystery_shopper.db-journal
+dashboard/screenshots/*.jpg
+docs/screenshots/*.jpg
+
+# Preserved AI Studio v1 backup (local only)
+archive_v1/
+
+# OS & editor
+.vscode/
+.DS_Store
