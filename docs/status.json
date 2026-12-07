@@ -1,8 +1,8 @@
-﻿{
-    "totalRuns":  13,
-    "provider":  "Playwright Chromium + Google Gemini (Snapshot)",
-    "app":  "Hull Web Journey Mystery Shopper (GitHub Pages Snapshot)",
-    "hasGeminiKey":  true,
-    "status":  "ONLINE",
-    "activeRunsCount":  0
+{
+  "status": "ONLINE",
+  "app": "Hull Web Journey Mystery Shopper (GitHub Actions Live Snapshot)",
+  "hasGeminiKey": true,
+  "provider": "Playwright Chromium + Google Gemini (gemini-3.5-flash-lite)",
+  "totalRuns": 2,
+  "activeRunsCount": 0
 }
