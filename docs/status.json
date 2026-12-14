@@ -3,6 +3,6 @@
   "app": "Hull Web Journey Mystery Shopper (GitHub Actions Live Snapshot)",
   "hasGeminiKey": true,
   "provider": "Playwright Chromium + Google Gemini (gemini-3.5-flash-lite)",
-  "totalRuns": 2,
+  "totalRuns": 8,
   "activeRunsCount": 0
 }
